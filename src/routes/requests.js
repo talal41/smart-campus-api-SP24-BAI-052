@@ -88,7 +88,7 @@ router.get(
   requireAdmin,
   asyncHandler(async (req, res) => {
     const data = await ServiceRequest.aggregate([
-      { $match: { status: { $ne: 'Resolved' } } },
+      { $match: { status: { $in: ['Submitted', 'Assigned', 'In Progress'] } } },
       { $group: { _id: '$category', count: { $sum: 1 } } },
       { $project: { _id: 0, category: '$_id', count: 1 } },
       { $sort: { category: 1 } },
