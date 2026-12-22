@@ -104,6 +104,10 @@ router.get(
     const request = await ServiceRequest.findById(req.params.id);
     if (!request) return res.status(404).json({ message: 'Request not found' });
 
+    if (!isOwnerOrAdmin(req.user, request)) {
+      return res.status(403).json({ message: 'You can only view your own requests' });
+    }
+
     res.json({ request });
   })
 );
